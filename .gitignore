@@ -1,0 +1,16 @@
+# Personal configuration & private media (keep out of git)
+web/config.js
+web/home_3d_wide.jpg
+web/rooms/*.jpg
+web/photos/*.jpg
+web/photos/*.png
+web/music/*.mp3
+web/music/*.flac
+
+# Build artifacts & OS files
+*.apk
+*.keystore
+*.jks
+.DS_Store
+Thumbs.db
+android/build/

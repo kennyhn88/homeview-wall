@@ -1,0 +1,175 @@
+/* Dedicated Stylesheet: 音乐 (Apple Music Dark Glass Player) */
+
+.mu-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 12px 16px 16px 16px;
+  background: radial-gradient(circle at 50% 34%, rgba(252, 60, 68, 0.22) 0%, #141418 58%, #0a0a0d 100%);
+  color: #ffffff;
+}
+
+/* Top Player Selector Pills (aligned beside floating ‹ 主页) */
+.mu-top-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 34px;
+  padding-left: 78px;
+  flex-shrink: 0;
+}
+
+.mu-pills {
+  display: flex;
+  justify-content: flex-end;
+  flex: 1;
+}
+.mu-pill {
+  padding: 0 9px;
+  height: 28px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.09);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.mu-pill.active {
+  background: #fa2d48;
+  border-color: #fa2d48;
+  color: #ffffff;
+}
+
+/* Center Album Art & Track Info */
+.mu-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.mu-art {
+  width: 162px;
+  height: 162px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fa586a 0%, #fa233b 55%, #b81538 100%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.mu-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mu-art.playing {
+  box-shadow: 0 18px 42px rgba(250, 45, 72, 0.36);
+}
+
+.mu-title {
+  margin-top: 16px;
+  max-width: 92%;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mu-artist {
+  margin-top: 4px;
+  max-width: 86%;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Transport Controls */
+.mu-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  flex-shrink: 0;
+}
+.mu-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  color: rgba(255,255,255,0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 14px;
+}
+.mu-btn:active { transform: scale(0.88); opacity: 0.75; }
+
+.mu-play {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #111114;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 14px;
+}
+.mu-play:active { transform: scale(0.92); }
+
+/* Volume Bar */
+.mu-vol-row {
+  display: flex;
+  align-items: center;
+  width: 88%;
+  margin: 14px auto 0 auto;
+  flex-shrink: 0;
+}
+.mu-vol-ico {
+  color: rgba(255,255,255,0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  flex-shrink: 0;
+}
+.mu-vol-track {
+  position: relative;
+  flex: 1;
+  height: 28px;
+  margin: 0 10px;
+  display: flex;
+  align-items: center;
+}
+.mu-vol-bg {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  overflow: hidden;
+}
+.mu-vol-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #ffffff;
+}

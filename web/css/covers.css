@@ -1,0 +1,269 @@
+/* Dedicated Stylesheet: 门窗 (Warm-Dark Hardware Cards: Split Drapes, Roller Blinds & Outward Windows) */
+
+.cw-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 12px 16px 14px 16px;
+  background: radial-gradient(circle at 30% 10%, #1c1917 0%, #101012 58%, #0a0a0c 100%);
+}
+
+/* Top bar aligned beside floating ‹ 主页 pill */
+.cw-top-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 34px;
+  padding-left: 84px;
+  flex-shrink: 0;
+}
+
+.cw-seg {
+  display: flex;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 999px;
+  padding: 2px;
+  height: 30px;
+}
+.cw-seg-btn {
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cw-seg-btn.active {
+  background: rgba(214, 158, 92, 0.24);
+  color: #f3c68a;
+  border: 1px solid rgba(214, 158, 92, 0.35);
+}
+
+/* Card Stack */
+.cw-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.cw-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: linear-gradient(140deg, rgba(164, 114, 62, 0.16) 0%, rgba(28, 25, 23, 0.92) 44%, rgba(20, 19, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+}
+.cw-card:last-child { margin-bottom: 0; }
+.cw-card.curtain-sz { height: 174px; }
+.cw-card.win-sz { height: 116px; padding: 12px 16px; margin-bottom: 10px; }
+
+/* Visual Frame on Left */
+.cw-vis {
+  position: relative;
+  flex-shrink: 0;
+  margin-right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cw-card.curtain-sz .cw-vis { width: 126px; height: 120px; }
+.cw-card.win-sz .cw-vis { width: 96px; height: 84px; margin-right: 16px; }
+
+/* Architectural Window Backdrop inside Graphic */
+.win-scene {
+  position: relative;
+  width: 114px;
+  height: 108px;
+  background: linear-gradient(180deg, #1b2230 0%, #10141c 62%, #0a0c10 100%);
+  border: 2px solid #56524e;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 0 14px rgba(0,0,0,0.75);
+}
+.win-scene-moon {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246,214,142,0.55) 0%, rgba(246,214,142,0.08) 70%, transparent 100%);
+}
+.win-scene-city {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.65) 100%);
+}
+
+/* Curtain Rod / Valance */
+.cw-rod {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f3f1ee 0%, #c6c1ba 100%);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  z-index: 5;
+}
+
+/* 1. Split Drape (双开拉帘) */
+.drape-wrap {
+  position: relative;
+  width: 122px;
+  height: 114px;
+  padding-top: 6px;
+  display: flex;
+  justify-content: center;
+}
+.drape-wings {
+  position: absolute;
+  top: 6px;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 3;
+}
+.drape-wing {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #eceae6 0px,
+    #f7f5f2 4px,
+    #d2cdc6 7px,
+    #bcb6ae 9px
+  );
+  box-shadow: 2px 0 8px rgba(0,0,0,0.55);
+}
+.drape-wing.r {
+  box-shadow: -2px 0 8px rgba(0,0,0,0.55);
+}
+
+/* 2. Roller Blind (书房卷帘) */
+.roller-wrap {
+  position: relative;
+  width: 122px;
+  height: 114px;
+  padding-top: 6px;
+  display: flex;
+  justify-content: center;
+}
+.roller-shade {
+  position: absolute;
+  top: 6px;
+  left: 4px;
+  right: 4px;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    180deg,
+    #f2f0ec 0px,
+    #f8f7f4 4px,
+    #c8c4bd 5px,
+    #a8a39b 6px
+  );
+  border-bottom: 4px solid #dedad4;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.55);
+}
+.roller-cord {
+  position: absolute;
+  top: 8px;
+  right: 1px;
+  width: 2px;
+  height: 54px;
+  background: rgba(235, 232, 226, 0.65);
+  z-index: 4;
+}
+
+/* Right Info & Circular Control Buttons */
+.cw-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.cw-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f5f5f7;
+  letter-spacing: 0.3px;
+}
+.cw-card.win-sz .cw-title { font-size: 16px; }
+
+.cw-status {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c79558;
+}
+
+.cw-btns {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+}
+.cw-card.win-sz .cw-btns { margin-top: 10px; }
+
+.cw-cbtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  margin-right: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cw-card.win-sz .cw-cbtn {
+  width: 36px;
+  height: 36px;
+  margin-right: 16px;
+}
+.cw-cbtn:last-child { margin-right: 0; }
+.cw-cbtn:active {
+  background: rgba(214, 158, 92, 0.28);
+  border-color: #f3c68a;
+  color: #ffffff;
+  transform: scale(0.92);
+}
+
+/* Bottom Page Dots */
+.cw-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 16px;
+  flex-shrink: 0;
+}
+.cw-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.22);
+  margin: 0 5px;
+}
+.cw-dot.active {
+  width: 16px;
+  border-radius: 999px;
+  background: rgba(243, 198, 138, 0.85);
+}

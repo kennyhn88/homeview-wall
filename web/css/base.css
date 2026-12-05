@@ -1,0 +1,324 @@
+/* Shared Reset, Tokens, HomeView Launcher & Apple StandBy Lock Screen */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d121d;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 14px 18px;
+  background: linear-gradient(160deg, rgba(16,22,38,0.68) 0%, rgba(10,14,24,0.78) 100%),
+              url('/local/wall/photos/01_sample.jpg') center/cover no-repeat;
+}
+
+.app.fullbleed {
+  padding: 0;
+  background: #0d121d;
+}
+
+/* HomeView Header */
+.hv-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+.hv-greet { display: flex; flex-direction: column; }
+.hv-greet-sub { font-size: 12px; color: rgba(255,255,255,0.72); font-weight: 500; }
+.hv-greet-main { font-size: 16px; font-weight: 700; color: #ffffff; letter-spacing: 0.3px; }
+
+.hv-island {
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.52);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px; font-weight: 600; color: #f5f5f7;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #ff453a; margin-right: 6px; }
+.dot.ok { background: #30d158; }
+
+.ico-pill {
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #ff6961;
+  font-size: 12px; font-weight: 600;
+  padding: 5px 11px; border-radius: 999px;
+  display: flex; align-items: center;
+}
+.ico-pill:active { background: #ff453a; color: #fff; }
+
+/* Floating Navigation Pill inside Full-Screen Apps */
+.float-back {
+  display: none;
+  position: fixed;
+  top: 12px; left: 12px;
+  z-index: 30;
+  align-items: center;
+  background: rgba(18, 22, 32, 0.76);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px; font-weight: 600; color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.42);
+}
+.float-back.show { display: flex; }
+.float-back.light {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #1c1c1e;
+  box-shadow: none;
+}
+.float-back:active { background: rgba(255,255,255,0.22); }
+.float-back.light:active { background: rgba(0,0,0,0.14); }
+
+/* Main Stage & Page Switching */
+.main { flex: 1; position: relative; overflow: hidden; }
+.page { display: none; width: 100%; height: 100%; }
+.page.active { display: flex; flex-direction: column; }
+
+/* HomeView 2x2 Apps + 2x2 Photo Widget + Bottom App Row */
+.hv-body {
+  display: flex; flex-direction: column; justify-content: center;
+  height: 100%;
+}
+.hv-top-split {
+  display: flex; justify-content: space-between; align-items: stretch;
+  height: 234px;
+}
+.hv-left-2x2 {
+  width: 48%; height: 100%;
+  display: flex; flex-wrap: wrap;
+  justify-content: space-between; align-content: space-between;
+}
+.hv-left-2x2 .app-item { width: 47%; height: 47%; }
+
+.hv-bottom-row {
+  display: flex;
+  align-items: center;
+  height: 108px;
+  margin-top: 12px;
+}
+.hv-bottom-row .app-item {
+  width: 22.56%;
+  height: 100%;
+  margin-right: 2.88%;
+}
+
+.hv-photo-widget {
+  width: 48.5%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+}
+.hv-photo-card {
+  position: relative; width: 100%; flex: 1;
+  border-radius: 26px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.42);
+}
+.hv-photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hv-photo-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.68) 100%);
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.hv-photo-time { font-size: 24px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.hv-photo-temp { font-size: 13px; font-weight: 600; color: #ffd60a; }
+.hv-photo-card:active { transform: scale(0.97); }
+
+.app-item { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.app-icon {
+  width: 78px; height: 78px; border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.34);
+  position: relative;
+}
+.app-icon > svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px !important;
+}
+.app-item:active .app-icon { transform: scale(0.92); opacity: 0.85; }
+.app-lbl {
+  margin-top: 7px; font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.94); text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+.app-badge {
+  position: absolute; top: -4px; right: -4px;
+  min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; background: #ff9f0a; color: #1c1c1e;
+  font-size: 11px; font-weight: 700;
+  display: none; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.app-badge.show { display: flex; }
+
+/* App Icon Themes */
+.ic-home { background: linear-gradient(180deg, #ffffff 0%, #f2f2f7 100%); color: #ff9500; }
+.ic-curtain { background: transparent; overflow: hidden; }
+.ic-climate { background: transparent; overflow: hidden; }
+.ic-music { background: transparent; overflow: hidden; }
+.ic-cal {
+  background: linear-gradient(180deg, #ffffff 0%, #f2f2f7 100%);
+  color: #1c1c1e;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.ic-cal-wk {
+  width: 100%;
+  height: 26px;
+  background: linear-gradient(180deg, #ff5e57 0%, #ff3b30 100%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(255,59,48,0.28);
+}
+.ic-cal-day {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 500;
+  color: #1c1c1e;
+  line-height: 1;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Auth Overlay */
+.auth-box {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(10,12,16,0.96); z-index: 99;
+  flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; text-align: center;
+}
+.auth-box.show { display: flex; }
+.auth-btn { margin-top: 16px; padding: 12px 24px; background: #0a84ff; color: #fff; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: 600; }
+
+/* Apple iOS Lock Screen / StandBy */
+.ss {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, rgba(6,12,24,0.22) 0%, rgba(6,12,24,0.10) 48%, rgba(6,12,24,0.52) 100%),
+              url('/local/wall/photos/01_sample.jpg') center/cover no-repeat;
+  z-index: 50; flex-direction: column; justify-content: space-between; align-items: center;
+  padding: 28px 22px 24px 22px;
+}
+.ss.show { display: flex; }
+.ss-head { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
+.ss-date { font-size: 17px; font-weight: 600; color: rgba(255,255,255,0.92); text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+.ss-time {
+  margin-top: 2px; font-size: 104px; font-weight: 700; line-height: 1.02;
+  letter-spacing: -3px; color: rgba(255,255,255,0.94); font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.30);
+}
+.ss-widgets { display: flex; justify-content: center; align-items: center; width: 100%; }
+.ss-pill {
+  display: flex; align-items: center;
+  background: rgba(18,24,34,0.56); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px; padding: 8px 14px; margin: 0 5px;
+  color: #fff; font-size: 14px; font-weight: 600;
+}
+.ss-pill svg { width: 16px; height: 16px; margin-right: 6px; fill: currentColor; }
+
+/* Soft Dimmed Screen-Off (Always-On low-brightness clock, keeps Wi-Fi/HA alive) */
+.dim-screen {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 60;
+  background: #000000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.dim-screen.show { display: flex; }
+.dim-time {
+  font-size: 84px;
+  font-weight: 200;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.24);
+  font-variant-numeric: tabular-nums;
+}
+.dim-date {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.14);
+}
+
+/* Offline toast */
+.aw-toast {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 69, 58, 0.92);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+.aw-toast.show { display: block; }
+
+/* Offline banner: thin bar at the very top while the WebSocket is down */
+.offline-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 60;
+  height: 0;
+  overflow: hidden;
+  background: #ff453a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: height 0.18s ease;
+}
+.offline-bar.show { height: 26px; }
+
+/* While the offline banner is visible, push the layout down instead of covering it */
+body.offline #appRoot { margin-top: 26px; height: calc(100% - 26px); }
+body.offline .float-back { top: 38px; }
+body.offline .rm-badge { top: 38px; }
+
+.ico-gear { padding: 5px 8px; }
+
+/* Header: island centered, 全关 + gear grouped on the right */
+.hv-hdr { position: relative; }
+.hv-hdr .hv-island { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.hv-hdr .ico-pill { margin-left: auto; }
+.hv-hdr .ico-pill.ico-gear { margin-left: auto; color: rgba(255,255,255,0.88); padding: 7px 9px; }
+.hv-hdr .ico-pill.ico-gear:active { background: rgba(255,255,255,0.24); color: #fff; }

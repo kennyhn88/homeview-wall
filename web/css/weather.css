@@ -1,0 +1,160 @@
+/* Dedicated Stylesheet: 天气 (Apple iOS Weather Aesthetic) */
+
+.wx-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 16px 16px 14px 16px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #1b2a4a 0%, #243b63 48%, #162138 100%);
+}
+.wx-wrap.clear-day {
+  background: linear-gradient(180deg, #2166b0 0%, #3d8bd4 52%, #255a96 100%);
+}
+.wx-wrap.cloudy {
+  background: linear-gradient(180deg, #2e3b4e 0%, #44556d 52%, #242e3d 100%);
+}
+.wx-wrap.rainy {
+  background: linear-gradient(180deg, #1a2639 0%, #293b54 52%, #131c2b 100%);
+}
+
+/* Hero Weather Header */
+.wx-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+.wx-loc {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.25);
+}
+.wx-temp {
+  font-size: 72px;
+  font-weight: 200;
+  line-height: 1.02;
+  letter-spacing: -3px;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.22);
+}
+.wx-cond {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.88);
+  margin-top: 2px;
+}
+.wx-hl {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.72);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3 Glass Metric Pills */
+.wx-metrics {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0 10px 0;
+  flex-shrink: 0;
+}
+.wx-mcard {
+  width: 31.8%;
+  padding: 10px 8px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.11);
+  border: 1px solid rgba(255,255,255,0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.wx-mlbl {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+}
+.wx-mval {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5-Day Forecast Glass Card */
+.wx-fcard {
+  flex: 1;
+  border-radius: 20px;
+  padding: 10px 16px;
+  background: rgba(15, 22, 36, 0.32);
+  border: 1px solid rgba(255,255,255,0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.wx-frow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.wx-frow:last-child { border-bottom: none; }
+
+.wx-fday {
+  width: 46px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.wx-fico {
+  width: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+.wx-flo {
+  width: 34px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.58);
+  font-variant-numeric: tabular-nums;
+}
+.wx-bar-track {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  margin: 0 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  overflow: hidden;
+}
+.wx-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5ac8fa 0%, #ffd60a 55%, #ff9f0a 100%);
+}
+.wx-fhi {
+  width: 34px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.wx-empty {
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.62);
+}

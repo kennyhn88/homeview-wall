@@ -1,0 +1,224 @@
+/* Dedicated Stylesheet: 日历 (Full-Screen Minimal Chinese Lunar, Holidays & 24 Solar Terms) */
+
+.cal-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  color: #1c1c1e;
+  padding: 14px 16px 12px 16px;
+}
+
+/* Header: 2026 / 12 + Month Arrows */
+.cal-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding-left: 96px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.cal-ym {
+  display: flex;
+  align-items: baseline;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #111111;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.cal-slash {
+  color: #f25465;
+  font-weight: 700;
+  margin: 0 3px;
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+}
+.cal-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.05);
+  color: #1c1c1e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+}
+.cal-nav-btn:active {
+  background: rgba(0, 0, 0, 0.14);
+  transform: scale(0.92);
+}
+
+/* Weekday Row */
+.cal-wk-row {
+  display: flex;
+  width: 100%;
+  height: 30px;
+  align-items: center;
+  flex-shrink: 0;
+  margin-bottom: 4px;
+}
+.cal-wk-cell {
+  width: 14.2857%;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1c1c1e;
+}
+.cal-wk-cell.wknd {
+  color: #8e8e93;
+}
+
+/* Day Grid */
+.cal-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cal-row {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  align-items: center;
+}
+
+.cal-cell {
+  position: relative;
+  width: 14.2857%;
+  height: 100%;
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Regular Weekend Rest Day Tint */
+.cal-cell.wknd-rest .cal-inner {
+  background: #f4f5f7;
+}
+
+/* Statutory Holiday Rest Day Tint */
+.cal-cell.hol-rest .cal-inner {
+  background: #ffeff1;
+}
+
+/* Past days keep slightly softer tint */
+.cal-cell.past.wknd-rest .cal-inner {
+  background: #f8f8fa;
+}
+.cal-cell.past.hol-rest .cal-inner {
+  background: #fff5f6;
+}
+
+.cal-num-wrap {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+.cal-num {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: #111111;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #636366;
+  white-space: nowrap;
+}
+
+/* Past days in current month: muted grey like reference */
+.cal-cell.past .cal-num { color: #8e8e93; font-weight: 500; }
+.cal-cell.past .cal-sub { color: #b0b0b5; }
+
+/* Today: bold black + signature coral-red underline */
+.cal-cell.today .cal-num {
+  color: #000000;
+  font-weight: 800;
+}
+.cal-cell.today .cal-num-wrap::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: #f25465;
+}
+.cal-cell.today .cal-sub {
+  color: #1c1c1e;
+  font-weight: 600;
+}
+
+/* Chinese Festivals & Statutory Holidays */
+.cal-cell .cal-sub.fest {
+  color: #e8485a;
+  font-weight: 600;
+}
+.cal-cell.past .cal-sub.fest {
+  color: rgba(232, 72, 90, 0.65);
+}
+
+/* 24 Solar Terms */
+.cal-cell .cal-sub.term {
+  color: #19946e;
+  font-weight: 600;
+}
+.cal-cell.past .cal-sub.term {
+  color: rgba(25, 148, 110, 0.62);
+}
+
+/* Statutory Holiday (休) & Workday (班) Corner Pill Badge */
+.cal-tag {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 3px;
+  border-radius: 4px;
+  background: rgba(232, 72, 90, 0.13);
+  color: #e8485a;
+}
+.cal-tag.work {
+  background: rgba(99, 99, 102, 0.14);
+  color: #636366;
+}
+.cal-cell.past .cal-tag {
+  background: rgba(232, 72, 90, 0.08);
+  color: rgba(232, 72, 90, 0.58);
+}
+.cal-cell.past .cal-tag.work {
+  background: rgba(99, 99, 102, 0.08);
+  color: rgba(99, 99, 102, 0.55);
+}

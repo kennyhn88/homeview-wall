@@ -1,0 +1,194 @@
+/* Dedicated Stylesheet: 家庭 3D (Full-Home Aspect-Locked Map & Single-Room 3D View) */
+
+.fp-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0d121d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Aspect-locked image frame: shrinks to exact image bounds on any screen ratio */
+.fp-img-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  max-height: 100%;
+  line-height: 0;
+}
+.fp-img-frame img {
+  display: block;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+}
+
+/* Whole-home Room Selector Pills */
+.rm-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(16, 20, 28, 0.84);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #f5f5f7;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+}
+.rm-pin.on {
+  background: #ff9f0a;
+  border-color: #ffd60a;
+  color: #1c1c1e;
+}
+.rm-pin:active { transform: translate(-50%, -50%) scale(0.92); }
+
+/* Single Room 3D Full-Screen View */
+.rm-detail {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0d121d;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.rm-detail.active { display: flex; }
+
+.rm-3d-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  max-height: 100%;
+  line-height: 0;
+}
+.rm-3d-frame img {
+  display: block;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+}
+
+/* Top-Right Room Title & Temp Pill */
+.rm-badge {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 25;
+  background: rgba(18, 22, 32, 0.74);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f5f5f7;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.38);
+}
+
+/* Light Pins on Single-Room 3D Render */
+.rm-3d-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(18, 22, 32, 0.84);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #f5f5f7;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.48);
+}
+.rm-3d-pin.on {
+  background: #f5efe2;
+  border-color: #ff9f0a;
+  color: #1c1c1e;
+}
+.rm-3d-pin:active { transform: translate(-50%, -50%) scale(0.93); }
+
+/* Apple visionOS / HomeKit Floating Circular Icon Dock (Zero text clutter) */
+.rm-float-dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  background: rgba(16, 20, 28, 0.78);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  padding: 6px 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+}
+
+.rm-ico-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin: 0 4px;
+  background: rgba(255,255,255,0.09);
+  color: rgba(255,255,255,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rm-ico-btn:active { transform: scale(0.90); }
+.rm-ico-btn.ac.on {
+  background: #0a84ff;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(10,132,255,0.65);
+}
+.rm-ico-btn.fh.on {
+  background: #ff9f0a;
+  color: #1c1c1e;
+  box-shadow: 0 0 14px rgba(255,159,10,0.65);
+}
+.rm-ico-btn.cv.on {
+  background: #30d158;
+  color: #1c1c1e;
+  box-shadow: 0 0 14px rgba(48,209,88,0.6);
+}
+.rm-ico-btn.wn.on {
+  background: #5ac8fa;
+  color: #1c1c1e;
+  box-shadow: 0 0 14px rgba(90,200,250,0.6);
+}
+.rm-ico-btn.fr.on {
+  background: #32ade6;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(50,173,230,0.68);
+}
+
+/* Room pill: name + live temperature + AC/floor-heating flags */
+.rm-pin { display: flex; align-items: center; }
+.rm-pin-name { line-height: 1; }
+.rm-pin-temp {
+  margin-left: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.82;
+  font-variant-numeric: tabular-nums;
+}
+.rm-pin-flag {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-left: 5px;
+  flex-shrink: 0;
+}
+.rm-pin-flag.ac { background: #0a84ff; box-shadow: 0 0 6px rgba(10,132,255,0.9); }
+.rm-pin-flag.fh { background: #ff9f0a; box-shadow: 0 0 6px rgba(255,159,10,0.9); }
+.rm-pin-flag.fr { background: #64d2ff; box-shadow: 0 0 6px rgba(100,210,255,0.9); }
+.rm-pin.on .rm-pin-flag.ac { background: #0a84ff; }
+.rm-pin.on .rm-pin-flag.fh { background: #ff6b00; }
+.rm-pin.on .rm-pin-flag.fr { background: #007aff; }

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>HomeView Wall</title>
+<script>
+/* Auto-version loader: version.json is fetched uncached; a new version forces a fresh index + assets */
+(function () {
+  var qs = location.search.match(/[?&]v=([^&]+)/);
+  var urlVer = qs ? decodeURIComponent(qs[1]) : '';
+  var ver = urlVer || 'dev';
+  try {
+    var x = new XMLHttpRequest();
+    x.open('GET', '/local/wall/version.json?t=' + Date.now(), false);
+    x.send(null);
+    if (x.status === 200) ver = String(JSON.parse(x.responseText).v);
+  } catch (e) {}
+  if (ver !== 'dev' && ver !== urlVer) {
+    location.replace('/local/wall/index.html?v=' + encodeURIComponent(ver));
+    window.AW_REDIRECTING = true;
+    return;
+  }
+  window.AW_VER = ver;
+  var css = ['base', 'home3d', 'covers', 'climate', 'calendar', 'config', 'weather', 'music'];
+  for (var i = 0; i < css.length; i++) {
+    document.write('<link rel="stylesheet" href="/local/wall/css/' + css[i] + '.css?v=' + ver + '">');
+  }
+})();
+</script>
+</head>
+<body>
+
+<div class="app" id="appRoot">
+  <!-- HomeView Launcher Header -->
+  <div class="hv-hdr" id="hvHdr">
+    <div class="hv-greet">
+      <span class="hv-greet-sub" id="hvGreetSub">晚上好</span>
+      <span class="hv-greet-main" id="hvHomeName">MY HOME</span>
+    </div>
+    <div class="hv-island" onclick="AW.openApp('home3d')">
+      <span class="dot" id="connDot"></span>
+      <span id="islandTxt">连接中</span>
+    </div>
+
+    <div class="ico-pill ico-gear" onclick="AW.openApp('config')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </div>
+  </div>
+
+  <!-- Floating Back Pill (2-Level: ‹ 全屋 inside room / ‹ 主页 inside app) -->
+  <div class="float-back" id="floatBack" onclick="AW.handleBack()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="margin-right:3px"><path d="M15 18l-6-6 6-6"/></svg>
+    <span id="floatBackTxt">主页</span>
+  </div>
+
+  <!-- Main Stage -->
+  <div class="main">
+    <!-- 1. HomeView Launcher -->
+    <div class="page active" id="page-home">
+      <div class="hv-body">
+        <div class="hv-top-split">
+          <div class="hv-left-2x2">
+            <div class="app-item" onclick="AW.openApp('home3d')">
+              <div class="app-icon ic-home">
+                <svg viewBox="0 0 120 120" width="86" height="86" style="display:block;border-radius:22px" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="homeBg_standard" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="100%" stop-color="#F2F2F7"/>
+                    </linearGradient>
+                    <linearGradient id="homeRoof_standard" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FFD60A"/>
+                      <stop offset="55%" stop-color="#FF9F0A"/>
+                      <stop offset="100%" stop-color="#FF6B00"/>
+                    </linearGradient>
+                    <linearGradient id="homeWall_standard" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFB300"/>
+                      <stop offset="100%" stop-color="#FF7A00"/>
+                    </linearGradient>
+                    <linearGradient id="homeInner_standard" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FFE066" stop-opacity="0.95"/>
+                      <stop offset="100%" stop-color="#FF9500" stop-opacity="0.85"/>
+                    </linearGradient>
+                    <filter id="homeGlow_standard" x="-15%" y="-15%" width="130%" height="130%">
+                      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#FF8C00" flood-opacity="0.22"/>
+                    </filter>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#homeBg_standard)"/>
+                  <g filter="url(#homeGlow_standard)">
+                    <path d="M60 22 L98 54 C99.5 55.3 99.5 57.5 98 58.8 L93 63 L93 90 C93 93.3 90.3 96 87 96 L33 96 C29.7 96 27 93.3 27 90 L27 63 L22 58.8 C20.5 57.5 20.5 55.3 22 54 Z" fill="url(#homeWall_standard)" opacity="0.28"/>
+                    <path d="M33 55 L60 32 L87 55 L87 88 C87 90.8 84.8 93 82 93 L38 93 C35.2 93 33 90.8 33 88 Z" fill="url(#homeWall_standard)" opacity="0.82"/>
+                    <path d="M33 55 L60 32 L60 93 L38 93 C35.2 93 33 90.8 33 88 Z" fill="url(#homeInner_standard)" opacity="0.58"/>
+                    <path d="M60 23 L97 54.5 C98.8 56 97.7 59 95.3 59 L88.5 59 L60 34.5 L31.5 59 L24.7 59 C22.3 59 21.2 56 23 54.5 Z" fill="url(#homeRoof_standard)"/>
+                    <path d="M47 64 L60 53 L73 64 L73 93 L47 93 Z" fill="#FFFFFF" opacity="0.42"/>
+                    <rect x="52" y="70" width="16" height="23" rx="4" fill="#FFFFFF" opacity="0.88"/>
+                  </g>
+                </svg>
+                <span class="app-badge" id="homeBadge">0</span>
+              </div>
+              <span class="app-lbl">家庭</span>
+            </div>
+            <div class="app-item" onclick="AW.openApp('covers')">
+              <div class="app-icon ic-curtain">
+                <svg viewBox="0 0 120 120" width="86" height="86" style="display:block;border-radius:22px" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="winBg_standard" x1="0" y1="0" x2="0.3" y2="1">
+                      <stop offset="0%" stop-color="#4CC8FF"/><stop offset="52%" stop-color="#0A84FF"/><stop offset="100%" stop-color="#0055D4"/>
+                    </linearGradient>
+                    <radialGradient id="winSpec_standard" cx="22%" cy="18%" r="65%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="glassSheen_standard" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+                      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.36"/>
+                    </linearGradient>
+                    <linearGradient id="curtainLeft_standard" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.45"/>
+                    </linearGradient>
+                    <linearGradient id="curtainRight_standard" x1="1" y1="0" x2="0" y2="0">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.45"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#winBg_standard)"/>
+                  <rect width="120" height="120" fill="url(#winSpec_standard)"/>
+                  <rect x="24" y="25" width="72" height="70" rx="14" fill="url(#glassSheen_standard)" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="3.5"/>
+                  <path d="M36 27 L58 27 L34 93 L26 93 C25 93 26 60 36 27 Z" fill="#FFFFFF" opacity="0.22"/>
+                  <line x1="60" y1="27" x2="60" y2="93" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="26" y1="60" x2="94" y2="60" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M26 27 L42 27 C42 46 39 58 31 66 C35 76 37 85 37 93 L26 93 Z" fill="url(#curtainLeft_standard)" opacity="0.88"/>
+                  <path d="M94 27 L78 27 C78 46 81 58 89 66 C85 76 83 85 83 93 L94 93 Z" fill="url(#curtainRight_standard)" opacity="0.88"/>
+                  <rect x="19" y="20" width="82" height="4.5" rx="2.25" fill="#FFFFFF" opacity="0.92"/>
+                </svg>
+              </div>
+              <span class="app-lbl">门窗</span>
+            </div>
+            <div class="app-item" onclick="AW.openApp('climate')">
+              <div class="app-icon ic-climate">
+                <svg viewBox="0 0 120 120" width="86" height="86" style="display:block;border-radius:22px" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="cliBg_standard" x1="0" y1="0" x2="0.4" y2="1">
+                      <stop offset="0%" stop-color="#FF9442"/><stop offset="55%" stop-color="#FF5E3A"/><stop offset="100%" stop-color="#E63946"/>
+                    </linearGradient>
+                    <radialGradient id="cliGlow_standard" cx="50%" cy="76%" r="36%">
+                      <stop offset="0%" stop-color="#FFF3E0" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#FF5E3A" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="mercuryGrad_standard" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#FFE5D0"/><stop offset="100%" stop-color="#FFFFFF"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#cliBg_standard)"/>
+                  <rect width="120" height="120" fill="url(#cliGlow_standard)"/>
+                  <path d="M51 29 C51 24 55 20 60 20 C65 20 69 24 69 29 L69 65.5 C74.5 68.8 78 74.8 78 81.5 C78 91.7 69.9 100 60 100 C50.1 100 42 91.7 42 81.5 C42 74.8 45.5 68.8 51 65.5 Z" fill="#FFFFFF" fill-opacity="0.26" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2.2"/>
+                  <rect x="56" y="42" width="8" height="36" rx="4" fill="url(#mercuryGrad_standard)"/>
+                  <circle cx="60" cy="81.5" r="11.5" fill="url(#mercuryGrad_standard)"/>
+                  <rect x="53.5" y="27" width="2.4" height="34" rx="1.2" fill="#FFFFFF" opacity="0.55"/>
+                  <circle cx="55.5" cy="77" r="3" fill="#FFFFFF" opacity="0.65"/>
+                  <line x1="75" y1="36" x2="83" y2="36" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2.4" stroke-linecap="round"/>
+                  <line x1="75" y1="46" x2="81" y2="46" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="2.4" stroke-linecap="round"/>
+                  <line x1="75" y1="56" x2="83" y2="56" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="app-lbl">温控</span>
+            </div>
+            <div class="app-item" onclick="AW.openApp('calendar')">
+              <div class="app-icon ic-cal">
+                <span class="ic-cal-wk" id="calWk">周六</span>
+                <span class="ic-cal-day" id="calDay">5</span>
+              </div>
+              <span class="app-lbl">日历</span>
+            </div>
+          </div>
+
+          <div class="hv-photo-widget">
+            <div class="hv-photo-card" onclick="AW.showStandby()">
+              <img id="photoImg" src="/local/wall/photos/01_sample.jpg" alt="">
+              <div class="hv-photo-overlay">
+                <span class="hv-photo-time" id="photoTime">--:--</span>
+                <span class="hv-photo-temp" id="photoTemp" onclick="event.stopPropagation();AW.openApp('weather')">--°</span>
+              </div>
+            </div>
+            <span class="app-lbl">照片</span>
+          </div>
+        </div>
+
+        <div class="hv-bottom-row">
+          <div class="app-item" onclick="AW.openApp('music')">
+            <div class="app-icon ic-music">
+              <svg viewBox="0 0 120 120" width="78" height="78" style="display:block;border-radius:20px" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="muBg" x1="0" y1="0" x2="0.3" y2="1">
+                    <stop offset="0%" stop-color="#FF5E7E"/><stop offset="52%" stop-color="#FA2D48"/><stop offset="100%" stop-color="#C81642"/>
+                  </linearGradient>
+                  <radialGradient id="muSpec" cx="25%" cy="18%" r="65%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="120" height="120" fill="url(#muBg)"/>
+                <rect width="120" height="120" fill="url(#muSpec)"/>
+                <path d="M84 26 L48 34 C46 34.4 44.5 36.2 44.5 38.2 L44.5 76.2 C42 75 39 74.6 35.8 75.5 C29.5 77.2 25.5 82.6 26.8 87.6 C28.1 92.6 34.3 95.3 40.6 93.6 C46.4 92 50.2 87.4 50.2 82.6 L50.2 50.2 L80.5 43.4 L80.5 68.4 C78 67.2 75 66.8 71.8 67.7 C65.5 69.4 61.5 74.8 62.8 79.8 C64.1 84.8 70.3 87.5 76.6 85.8 C82.4 84.2 86.2 79.6 86.2 74.8 L86.2 28.5 C86.2 26.7 85.4 25.7 84 26 Z" fill="#FFFFFF" opacity="0.96"/>
+              </svg>
+            </div>
+            <span class="app-lbl">音乐</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 家庭 3D (Full-Bleed Aspect-Locked Map & Single-Room 3D) -->
+    <div class="page" id="page-home3d">
+      <div class="fp-wrap" id="fpOverview">
+        <div class="fp-img-frame">
+          <img id="fpMainImg" src="/local/wall/home_3d_wide.jpg" alt="">
+          <div id="fpPins"></div>
+        </div>
+      </div>
+
+      <div class="rm-detail" id="rmDetail">
+        <div class="rm-badge" id="rmBadge">客厅</div>
+        <div class="rm-3d-frame">
+          <img id="rmDetailImg" src="" alt="">
+          <div id="rmDetailPins"></div>
+        </div>
+        <div class="rm-float-dock" id="rmFloatDock"></div>
+      </div>
+    </div>
+
+    <!-- 3. 门窗 -->
+    <div class="page" id="page-covers">
+      <div class="cw-wrap" id="cwContainer"></div>
+    </div>
+
+    <!-- 4. 温控 -->
+    <div class="page" id="page-climate">
+      <div class="ac-wrap" id="acContainer"></div>
+    </div>
+
+    <!-- 5. 日历 -->
+    <div class="page" id="page-calendar">
+      <div class="cal-wrap" id="calContainer"></div>
+    </div>
+
+    <!-- 6. Panel Settings (native controls via HA adb_command) -->
+    <div class="page" id="page-config">
+      <div class="cfg-wrap" id="cfgContainer"></div>
+    </div>
+
+    <!-- 7. 天气 -->
+    <div class="page" id="page-weather">
+      <div class="wx-wrap" id="wxContainer"></div>
+    </div>
+
+    <!-- 8. 音乐 -->
+    <div class="page" id="page-music">
+      <div class="mu-wrap" id="muContainer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Apple StandBy Lock Screen -->
+<div class="ss" id="standby">
+  <div class="ss-head">
+    <div class="ss-date" id="ssDate">12月5日 星期六</div>
+    <div class="ss-time" id="ssTime">03:00</div>
+  </div>
+  <div class="ss-widgets">
+    <div class="ss-pill" onclick="AW.openWeatherFromStandby(event)">
+      <svg viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+      <span id="ssOutTemp">--°</span>
+    </div>
+    <div class="ss-pill">
+      <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-5h2v5h6v-8h3L12 3z"/></svg>
+      <span id="ssInTemp">--°</span>
+    </div>
+    <div class="ss-pill">
+      <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+      <span id="ssLit">0 盏灯</span>
+    </div>
+  </div>
+</div>
+
+<!-- Soft Dimmed Screen-Off (Always-On low brightness, no disconnect) -->
+<div class="dim-screen" id="dimScreen" onclick="AW.exitDim()">
+  <div class="dim-time" id="dimTime">00:00</div>
+  <div class="dim-date" id="dimDate">12月5日 星期六</div>
+</div>
+
+<div class="aw-toast" id="awToast">未连接 Home Assistant</div>
+
+<!-- Auth Prompt -->
+<div class="auth-box" id="authBox">
+  <div style="font-size:18px;font-weight:600">需要登录 Home Assistant</div>
+  <div style="font-size:13px;color:#8e8e93;margin-top:8px">登录一次后将自动同步授权</div>
+  <a class="auth-btn" href="/">前往登录</a>
+</div>
+
+<script>
+(function () {
+  if (window.AW_REDIRECTING) return;
+  var js = ['ha-ws', 'app-home3d', 'app-covers', 'app-climate', 'app-calendar', 'app-config', 'app-weather', 'app-music', 'main'];
+  document.write('<script src="/local/wall/config.js?v=' + window.AW_VER + '"><\\/script>');
+  for (var i = 0; i < js.length; i++) {
+    document.write('<script src="/local/wall/js/' + js[i] + '.js?v=' + window.AW_VER + '"><\/script>');
+  }
+})();
+</script>
+</body>
+</html>
