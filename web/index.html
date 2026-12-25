@@ -304,6 +304,7 @@
 (function () {
   if (window.AW_REDIRECTING) return;
   var js = ['ha-ws', 'app-home3d', 'app-covers', 'app-climate', 'app-calendar', 'app-config', 'app-weather', 'app-music', 'main'];
+  document.write('<script src="/local/wall/ha-settings.js"><\\/script>');
   document.write('<script src="/local/wall/config.js?v=' + window.AW_VER + '"><\\/script>');
   for (var i = 0; i < js.length; i++) {
     document.write('<script src="/local/wall/js/' + js[i] + '.js?v=' + window.AW_VER + '"><\/script>');

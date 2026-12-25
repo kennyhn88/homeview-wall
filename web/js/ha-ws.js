@@ -218,19 +218,27 @@ window.AW = window.AW || {};
   }
 
   AW.connect = function () {
+    /* Bundled APK: HA address + long-lived token injected as window.AW_HA
+       (ha-settings.js from the built-in server); in HA www, hassTokens login. */
+    var ha = window.AW_HA || {};
     var tokens = getTokens();
-    if (!tokens || !tokens.access_token) {
+    if (!ha.token && (!tokens || !tokens.access_token)) {
       showAuth(true);
       return;
     }
     showAuth(false);
 
     var proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    var wsHost = location.host;
+    if (ha.url) {
+      proto = ha.url.indexOf('https://') === 0 ? 'wss://' : 'ws://';
+      wsHost = ha.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    }
     try {
       if (ws) { ws.onclose = null; ws.close(); }
     } catch (e) {}
 
-    ws = new WebSocket(proto + location.host + '/api/websocket');
+    ws = new WebSocket(proto + wsHost + '/api/websocket');
     var fetchId = 0;
 
     ws.onmessage = function (ev) {
@@ -238,6 +246,10 @@ window.AW = window.AW || {};
       try { m = JSON.parse(ev.data); } catch (e) { return; }
 
       if (m.type === 'auth_required') {
+        if (ha.token) {
+          ws.send(JSON.stringify({ type: 'auth', access_token: ha.token }));
+          return;
+        }
         var t = getTokens();
         if (t && t.expires && Date.now() > t.expires - 60000) {
           refreshToken(t, function (newTok) {
@@ -251,6 +263,7 @@ window.AW = window.AW || {};
           ws.send(JSON.stringify({ type: 'auth', access_token: t ? t.access_token : '' }));
         }
       } else if (m.type === 'auth_invalid') {
+        if (ha.token) { showAuth(true); return; }
         var t2 = getTokens();
         refreshToken(t2, function (newTok) {
           if (newTok) {
