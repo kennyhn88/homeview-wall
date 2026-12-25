@@ -5,6 +5,9 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.app.AlertDialog;
+import android.content.SharedPreferences;
+import android.widget.EditText;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebResourceError;
@@ -44,7 +47,7 @@ public class MainActivity extends Activity {
                     handler.postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            if (webView != null) webView.loadUrl(TARGET_URL);
+                            if (webView != null) { String u=getSharedPreferences("wall",MODE_PRIVATE).getString("url",TARGET_URL); webView.loadUrl(u); }
                         }
                     }, 3000);
                 }
@@ -53,8 +56,14 @@ public class MainActivity extends Activity {
 
         setContentView(webView);
         hideSystemUI();
-        webView.loadUrl(TARGET_URL);
+        String saved=getSharedPreferences("wall",MODE_PRIVATE).getString("url","");
+        if(saved.isEmpty()) askUrl(); else webView.loadUrl(saved);
     }
+    private void askUrl(){ final EditText e=new EditText(this);
+        e.setText("http://192.168.1.100:8123/local/wall/index.html"); e.setSelection(e.getText().length());
+        new AlertDialog.Builder(this).setTitle("Home Assistant 地址").setView(e)
+        .setPositiveButton("打开",(d,w)->{String u=e.getText().toString().trim(); getSharedPreferences("wall",MODE_PRIVATE).edit().putString("url",u).apply(); webView.loadUrl(u);})
+        .setCancelable(false).show(); }
 
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
@@ -65,7 +74,7 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (webView != null && webView.getUrl() != null && !webView.getUrl().contains("/local/wall/")) {
-            webView.loadUrl(TARGET_URL);
+            webView.loadUrl(getSharedPreferences("wall",MODE_PRIVATE).getString("url",TARGET_URL));
         }
     }
 
